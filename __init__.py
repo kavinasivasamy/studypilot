@@ -1,1 +1,1 @@
-"""StudyPilot AI Backend Package."""
+# StudyPilot AI Tests Directory
