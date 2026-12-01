@@ -1,238 +1,53 @@
-# 🚀 StudyPilot AI – Autonomous AI Research & Study Assistant
+# StudyPilot AI — Autonomous Research & Study Assistant (Streamlit Edition)
 
-<p align="center">
-  <strong>Discover. Analyze. Learn. Research Smarter.</strong>
-</p>
+**StudyPilot AI** is an autonomous academic research assistant built with **Python + Streamlit** on top of **SQLite / SQLAlchemy**, **PyMuPDF / pypdf**, **arXiv & RSS discovery**, and **Google Gemini AI**.
 
-<p align="center">
-  An AI-powered research assistant designed to simplify academic research, automate paper analysis, and improve the learning experience.
-</p>
+It runs directly as a unified Python application via `streamlit run app.py` — no separate Node/React frontend or FastAPI server required.
 
 ---
 
-## 📌 About the Project
-
-**StudyPilot AI** is an autonomous AI-powered research and study assistant that helps students and researchers manage their academic research activities efficiently.
-
-Researching academic topics often involves searching multiple websites, reading lengthy research papers, preparing notes, comparing findings, identifying research gaps, and organizing study schedules.
-
-StudyPilot AI aims to bring these activities together in one intelligent platform.
-
-By combining AI capabilities with research discovery and document analysis, StudyPilot AI helps users save time, understand complex academic content, and organize their research workflows.
-
-The platform is designed to act as an intelligent research companion rather than just a traditional chatbot.
-
----
-
-## 🎯 Problem Statement
-
-Students and researchers frequently face challenges such as:
-
-- Spending significant time searching for relevant research papers.
-- Difficulty understanding lengthy academic PDFs.
-- Manually preparing notes from research documents.
-- Finding differences between multiple research papers.
-- Identifying research gaps and possible future directions.
-- Managing research activities, study tasks, and deadlines.
-- Keeping academic references organized.
-
-These challenges can reduce productivity and make academic research time-consuming.
-
-**StudyPilot AI addresses these challenges through an AI-assisted and automated research workflow.**
+## Features
+- **Overview Dashboard** — Live SQLite KPIs, 7-day activity line chart, topic breakdown chart, deadlines, recent papers, and an Autonomous Goal Launcher.
+- **Research Discovery** — Agent-planned search across live **arXiv Atom API** and **academic RSS feeds** with deduplication, relevance scoring, and topic monitoring.
+- **Reference Library** — PDF upload with text extraction, SHA-256 & normalized-title deduplication, collections, tags, personal notes, and user-confirmed deletion.
+- **AI Paper Analysis** — Grounded 14-point structured extraction (Problem, Objectives, Methodology, Technologies, Dataset, Results, Advantages, Limitations, Research Gaps, Future Scope, Conclusion) + downloadable Markdown reports.
+- **Paper Comparison** — Multi-paper comparison matrix across 9 dimensions with downloadable comparison reports.
+- **Research Gap Finder** — Cross-paper synthesis with supporting evidence, limitations, candidate project ideas, and scope disclaimers.
+- **AI Research Assistant** — Grounded multi-turn research chat citing selected saved papers.
+- **Academic Task Manager** — Assignments, deadlines, overdue alerts, and suggested reading tasks.
+- **Weekly Research Brief** — On-demand synthesis of monitored topics, discoveries, and upcoming deadlines.
+- **Agent Activity & Safety Center** — Multi-step autonomous agent runner, prompt-injection neutralization, tool allowlist, emergency Kill Switch, and persistent audit trail.
 
 ---
 
-## 💡 Our Solution
+## Local Setup & Run
 
-StudyPilot AI provides an integrated platform where users can:
+```powershell
+# 1. Create / activate Python virtual environment (or use backend\.venv)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 
-1. Discover academic research papers.
-2. Upload and analyze research PDFs.
-3. Generate structured notes using AI.
-4. Compare multiple research papers.
-5. Explore potential research gaps.
-6. Organize research references.
-7. Manage academic tasks and deadlines.
-8. Interact with an AI research assistant.
+# 2. Install dependencies
+pip install -r requirements.txt
 
-The long-term goal is to build an autonomous AI agent capable of planning and executing multi-step research workflows with appropriate user oversight.
+# 3. Configure environment variables
+copy .env.example .env
+# Edit .env and set GEMINI_API_KEY=your-google-gemini-api-key
 
----
-
-## ✨ Key Features
-
-### 1. 🔍 Research Paper Discovery
-- Search for academic papers using research topics.
-- Discover relevant research publications.
-- Explore paper titles, authors, abstracts, and publication details.
-- Organize useful research resources.
-
-### 2. 📄 AI PDF Analysis
-- Upload academic research PDFs.
-- Extract document content.
-- Analyze lengthy research papers.
-- Generate easy-to-understand summaries.
-- Identify important concepts and findings.
-
-### 3. 📝 Smart Note Generation
-- Generate structured notes from research papers.
-- Extract important points.
-- Organize complex information into readable sections.
-- Help students revise research topics efficiently.
-
-### 4. ⚖️ Research Paper Comparison
-- Compare multiple academic papers.
-- Understand similarities and differences.
-- Explore different methodologies and findings.
-- Support literature review activities.
-
-### 5. 🧠 Research Gap Identification
-- Analyze findings from selected research papers.
-- Suggest potential areas for further investigation.
-- Explore possible future research directions.
-- Support research idea development.
-
-*Research gap suggestions are AI-generated recommendations and should be independently verified.*
-
-### 6. 📚 Research Library
-- Organize collected research papers.
-- Maintain useful research references.
-- Access saved research materials.
-- Build a centralized academic resource library.
-
-### 7. 📅 Study Planner & Deadline Manager
-- Organize academic tasks.
-- Track research activities.
-- Manage important deadlines.
-- Improve study planning and productivity.
-
-### 8. 🤖 AI Research Assistant
-- Ask questions about research topics.
-- Understand difficult academic concepts.
-- Get assistance with research-related queries.
-- Support multi-step research workflows.
-
-### 9. 🛡️ Responsible AI & Safety
-- Secure API key management.
-- Handle uploaded documents carefully.
-- Validate user inputs.
-- Provide error handling and execution monitoring.
-- Keep users in control of important actions.
-
----
-
-## 🛠️ Technology Stack
-
-| Component | Technology |
-|---|---|
-| Frontend | Streamlit (deployment interface) |
-| Original Frontend | React, Vite, Tailwind CSS |
-| Backend | Python, FastAPI |
-| AI Integration | Google Gemini API |
-| Research Discovery | arXiv API, RSS feeds |
-| PDF Processing | PyMuPDF |
-| Database | SQLite, SQLAlchemy |
-| Task Scheduling | APScheduler |
-| Deployment | Streamlit Community Cloud |
-
-*The final technology configuration depends on the implemented project version.*
-
----
-
-## 🏗️ System Architecture
-
-```text
-             USER
-               |
-               v
-       STUDYPILOT AI UI
-          (Streamlit)
-               |
-               v
-        APPLICATION LAYER
-               |
-       +-------+--------+
-       |       |        |
-       v       v        v
-    Research  PDF      Study
-    Discovery Analysis Planner
-       |       |        |
-       +-------+--------+
-               |
-               v
-          AI ENGINE
-        (Gemini API)
-               |
-       +-------+--------+
-       |       |        |
-       v       v        v
-     Notes  Comparison Research
-                    Gap Suggestions
-               |
-               v
-        DATABASE / LIBRARY
-               |
-               v
-        RESEARCH OUTPUT
+# 4. Run Streamlit app
+streamlit run app.py
 ```
 
 ---
 
+## Deploy on Streamlit Community Cloud
 
----
-
-## 🎓 Target Users
-
-- Engineering students
-- College students
-- Academic researchers
-- Research scholars
-- Project developers
-- Students preparing literature reviews
-- Anyone interested in academic research
-
----
-
-## 🚀 Future Enhancements
-
-- Advanced autonomous multi-agent research workflows.
-- Voice-based AI research assistant.
-- Automatic weekly research reports.
-- Advanced citation and reference management.
-- Research trend analysis.
-- Personalized study recommendations.
-- Research collaboration features.
-- More academic database integrations.
-- Export notes and reports in multiple formats.
-
----
-
-## 🌟 Expected Impact
-
-StudyPilot AI aims to make academic research more accessible, organized, and productive.
-
-By reducing repetitive research activities and assisting with document understanding, the platform can help students focus more on learning, analysis, and innovation.
-
-**Our vision is to make research smarter, faster, and more accessible through responsible AI automation.**
-
----
-
-## 👨‍💻 Developer
-
-**Developed as an AI-powered research and study assistant project.**
-
-GitHub: [YOUR_GITHUB_PROFILE](https://github.com/kavinasivasamy)
-
----
-
-## 📜 License
-
-This project is intended for educational and research purposes.
-
-A license can be added to define the terms under which others may use, modify, and distribute this project.
-
----
-
-<p align="center">
-  <strong>StudyPilot AI – Your Intelligent Research Companion 🚀</strong>
-</p>
+1. Push this repository to GitHub (`.env`, `.streamlit/secrets.toml`, and `*.db` are excluded via `.gitignore`).
+2. Visit [share.streamlit.io](https://share.streamlit.io/) and click **New app**.
+3. Select your GitHub repository, branch, and set **Main file path** to `app.py`.
+4. Open **Advanced settings → Secrets** (or *App settings → Secrets* after deploy) and add:
+   ```toml
+   GEMINI_API_KEY = "your-google-gemini-api-key"
+   GEMINI_MODEL = "gemini-2.5-flash"
+   ```
+5. Click **Deploy!**

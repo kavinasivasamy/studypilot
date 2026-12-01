@@ -1,2 +1,30 @@
-# Created by pytest automatically.
-*
+# Environment & Secrets
+.env
+*.env
+.streamlit/secrets.toml
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Local SQLite Databases & Runtime Data
+*.db
+*.sqlite
+*.sqlite3
+uploads/*.pdf
+reports/*.md
+traces/*.json
+!reports/TRAP_PACK_TEST_REPORT.md
+
+# Frontend artifacts (legacy)
+frontend/node_modules/
+frontend/dist/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.lnk
