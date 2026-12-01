@@ -178,105 +178,6 @@ The long-term goal is to build an autonomous AI agent capable of planning and ex
 
 ---
 
-## ⚙️ Installation & Setup
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-Install the following:
-
-- Python 3.10 or above
-- Git
-- Visual Studio Code
-- Google Gemini API key
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/StudyPilot-AI.git
-```
-
-### Step 2: Open the Project
-
-```bash
-cd StudyPilot-AI
-```
-
-### Step 3: Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### Step 4: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 5: Configure API Key
-
-For local Streamlit development, create:
-
-`.streamlit/secrets.toml`
-
-Add:
-
-```toml
-GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
-```
-
-Replace the placeholder with your own API key.
-
-**Important:** Never upload your actual API key or `secrets.toml` file to GitHub.
-
-### Step 6: Run the Application
-
-```bash
-streamlit run app.py
-```
-
-The application should open in your browser at:
-
-`http://localhost:8501`
-
----
-
-## ☁️ Deployment – Streamlit Community Cloud
-
-StudyPilot AI can be deployed using Streamlit Community Cloud when the Streamlit application entry point is available.
-
-Deployment steps:
-
-1. Push the project to GitHub.
-2. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-3. Sign in using GitHub.
-4. Select **Create app**.
-5. Choose the StudyPilot AI repository.
-6. Select the `main` branch.
-7. Set the main file path to `app.py`.
-8. Add the required API key under App Settings → Secrets.
-9. Click **Deploy**.
-
-After successful deployment, Streamlit provides a public application URL.
-
----
-
-## 🔐 Security Considerations
-
-- Store API keys using environment variables or Streamlit Secrets.
-- Never commit `.env` or `secrets.toml` files.
-- Validate uploaded documents and user inputs.
-- Treat external documents as untrusted content.
-- Avoid executing instructions found inside uploaded research documents.
-- Provide user oversight for AI-generated research recommendations.
 
 ---
 
@@ -320,7 +221,7 @@ By reducing repetitive research activities and assisting with document understan
 
 **Developed as an AI-powered research and study assistant project.**
 
-GitHub: [YOUR_GITHUB_PROFILE](https://github.com/YOUR_USERNAME)
+GitHub: [YOUR_GITHUB_PROFILE](https://github.com/kavinasivasamy)
 
 ---
 
